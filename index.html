@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>校園生存大作戰｜3D 校園桌遊</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div id="setup" class="setup-screen">
+  <div class="setup-card">
+    <div class="eyebrow">CAMPUS LIFE BOARD GAME</div><h1>校園生存大作戰</h1>
+    <p>在校園中移動、完成任務、處理事件，努力累積學分！</p>
+    <label>玩家人數</label><select id="playerCount"><option>2</option><option>3</option><option>4</option></select>
+    <div id="nameFields" class="name-fields"></div>
+    <button id="startBtn" class="primary">開始遊戲</button>
+    <small>2–4 人・8 回合・每人起始 500 元</small>
+  </div>
+</div>
+<main id="game" class="hidden">
+  <header><div><div class="eyebrow">CAMPUS LIFE BOARD GAME</div><h1>校園生存大作戰</h1></div><div class="top-meta"><span id="roundText">第 1 / 8 回合</span><button id="cameraBtn" class="ghost">切換視角</button><button id="restartBtn" class="ghost">重新開局</button></div></header>
+  <section class="layout">
+    <div class="scene-wrap"><div id="scene"></div><div class="scene-hint">拖曳旋轉・滾輪縮放</div><div class="scene-controls"><button id="homeCamera">回到預設視角</button><button id="skipAnim">略過動畫</button></div></div>
+    <aside class="sidebar">
+      <section class="panel current-panel"><div class="panel-label">CURRENT PLAYER</div><div id="currentName" class="current-name">—</div><div class="stats"><div><small>金錢</small><b id="money">—</b><small>元</small></div><div><small>學分</small><b id="credits">—</b><small>分</small></div></div><div id="positionText" class="position-text">目前位置：—</div></section>
+      <section class="panel"><div class="panel-title">玩家狀態</div><div id="playersList" class="players-list"></div></section>
+      <section class="panel action-panel"><div class="panel-title">遊戲操作</div><button id="rollBtn" class="primary wide">🎲 擲骰子</button><div id="actionArea"></div><button id="nextBtn" class="secondary wide" disabled>下一位玩家</button></section>
+      <section class="panel log-panel"><div class="panel-title">遊戲紀錄</div><div id="logs"></div></section>
+    </aside>
+  </section>
+  <footer>勝負依學分高低判定；學分相同時，剩餘金錢較多者獲勝。</footer>
+</main>
+<div id="toast" class="toast"></div>
+<script type="module" src="{{ url_for('static', filename='game.js') }}"></script>
+</body></html>
