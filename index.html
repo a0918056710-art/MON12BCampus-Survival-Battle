@@ -1,34 +1,6 @@
-<!doctype html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>校園生存大作戰｜3D 校園桌遊</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-<div id="setup" class="setup-screen">
-  <div class="setup-card">
-    <div class="eyebrow">CAMPUS LIFE BOARD GAME</div><h1>校園生存大作戰</h1>
-    <p>在校園中移動、完成任務、處理事件，努力累積學分！</p>
-    <label>玩家人數</label><select id="playerCount"><option>2</option><option>3</option><option>4</option></select>
-    <div id="nameFields" class="name-fields"></div>
-    <button id="startBtn" class="primary">開始遊戲</button>
-    <small>2–4 人・8 回合・每人起始 500 元</small>
-  </div>
-</div>
-<main id="game" class="hidden">
-  <header><div><div class="eyebrow">CAMPUS LIFE BOARD GAME</div><h1>校園生存大作戰</h1></div><div class="top-meta"><span id="roundText">第 1 / 8 回合</span><button id="cameraBtn" class="ghost">切換視角</button><button id="restartBtn" class="ghost">重新開局</button></div></header>
-  <section class="layout">
-    <div class="scene-wrap"><div id="scene"></div><div class="scene-hint">拖曳旋轉・滾輪縮放</div><div class="scene-controls"><button id="homeCamera">回到預設視角</button><button id="skipAnim">略過動畫</button></div></div>
-    <aside class="sidebar">
-      <section class="panel current-panel"><div class="panel-label">CURRENT PLAYER</div><div id="currentName" class="current-name">—</div><div class="stats"><div><small>金錢</small><b id="money">—</b><small>元</small></div><div><small>學分</small><b id="credits">—</b><small>分</small></div></div><div id="positionText" class="position-text">目前位置：—</div></section>
-      <section class="panel"><div class="panel-title">玩家狀態</div><div id="playersList" class="players-list"></div></section>
-      <section class="panel action-panel"><div class="panel-title">遊戲操作</div><button id="rollBtn" class="primary wide">🎲 擲骰子</button><div id="actionArea"></div><button id="nextBtn" class="secondary wide" disabled>下一位玩家</button></section>
-      <section class="panel log-panel"><div class="panel-title">遊戲紀錄</div><div id="logs"></div></section>
-    </aside>
-  </section>
-  <footer>勝負依學分高低判定；學分相同時，剩餘金錢較多者獲勝。</footer>
-</main>
-<div id="toast" class="toast"></div>
-<script type="module" src="{{ url_for('static', filename='game.js') }}"></script>
-</body></html>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>校園生存大作戰 V1.0</title><link rel="stylesheet" href="/static/css/style.css"></head><body>
+<header><div><small>CAMPUS SURVIVAL · V1.0</small><h1>校園生存大作戰</h1><p>校園探索 × 任務挑戰 × 資源管理</p></div><b>🎓</b></header><main>
+<section id="setup" class="panel"><h2>開始新遊戲</h2><label>玩家人數 <select id="count"><option>2</option><option>3</option><option>4</option></select></label><div id="names"></div><button id="start" class="primary">開始遊戲</button></section>
+<section id="game" hidden><div class="bar panel"><div><small>回合</small><h2 id="round">第 1 / 8 回合</h2></div><div><small>目前玩家</small><h2 id="who"></h2></div><div id="phase"></div><button id="roll" class="primary">🎲 擲骰子</button><button id="shop">🏪 商店</button><button id="bag">🎒 背包</button><button id="end">完成回合</button><button id="restart">重新開始</button></div>
+<div class="columns"><section class="panel boardpanel"><h2>校園棋盤｜16 格</h2><div id="board" class="board"></div><div class="middle"><div>🏫</div><b>校園生存大作戰</b><small>8 回合 · 2–4 位玩家</small><small>起點：初始 500 元；經過起點領取 100 元</small></div></section><aside><section class="panel"><h2>玩家狀態</h2><div id="players"></div></section><section class="panel"><h2>本回合結果</h2><p id="result">擲骰後顯示結果。</p><div id="card" class="notice" hidden></div></section><section class="panel"><h2>遊戲紀錄</h2><ol id="logs"></ol></section></aside></div><section id="ranking" class="panel" hidden><h2>🏆 最終排行榜</h2><div id="ranks"></div></section></section></main>
+<dialog id="shopdlg"><h2>🏪 便利商店</h2><p id="money"></p><div id="items" class="items"></div><button onclick="shopdlg.close()">關閉</button></dialog><dialog id="bagdlg"><h2>🎒 背包</h2><div id="bagitems"></div><p class="notice">道具功能尚未完整提供，V1.0 暫不啟用道具效果。</p><button onclick="bagdlg.close()">關閉</button></dialog><div id="toast"></div><script src="/static/js/game.js"></script></body></html>
