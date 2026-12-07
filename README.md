@@ -12,6 +12,13 @@ python app.py
 ```
 4. Chrome 開啟 http://127.0.0.1:5000
 
+## 專案結構
+
+- `app.py` 是 Flask 啟動入口，`game_logic.py` 存放遊戲規則。
+- `templates/` 存放網頁模板，`static/css/` 和 `static/js/` 分別存放樣式和前端程式。
+- `tests/` 存放測試，在專案根目錄執行 `python -m unittest discover -v`。
+- 開發進度記錄在 [docs/PROGRESS.md](docs/PROGRESS.md)。
+
 ## 已實作
 - 2～4 人、每人 500 元及 0 學分
 - 依原始棋盤圖的 16 格環狀路線
