@@ -32,6 +32,8 @@ def action(action):
     try:
         if action=="roll": result=g.roll(d.get("player"),d.get("id"))
         elif action=="buy": result=g.buy(d.get("player"),d.get("item"),d.get("id"))
+        elif action=="task": result=g.task(d.get("player"),d.get("done"),d.get("id"))
+        elif action=="event": result=g.event(d.get("player"),d.get("item"),d.get("id"))
         elif action=="end": result=g.end(d.get("player"),d.get("id"))
         elif action=="restart":
             session.pop("gid",None); return jsonify(started=False)
